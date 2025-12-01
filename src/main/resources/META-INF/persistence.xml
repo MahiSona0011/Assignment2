@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+  <persistence-unit name="my_persistence_unit" transaction-type="JTA">
+    <!-- GlassFish default JTA datasource -->
+    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+    <jta-data-source>jdbc/__default</jta-data-source>
+    <properties>
+      <!-- create the schema on first run; change to 'drop-and-create' if you want a clean DB each deploy -->
+      <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+      <!-- optional but useful while developing -->
+      <property name="eclipselink.logging.level" value="FINE"/>
+    </properties>
+  </persistence-unit>
+</persistence>
