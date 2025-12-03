@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditOrbTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditOrbLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{orbController.selected.id}" title="#{bundle.EditOrbTitle_id}" />
+                    <h:outputLabel value="#{bundle.EditOrbLabel_x}" for="x" />
+                    <h:inputText id="x" value="#{orbController.selected.x}" title="#{bundle.EditOrbTitle_x}" />
+                    <h:outputLabel value="#{bundle.EditOrbLabel_y}" for="y" />
+                    <h:inputText id="y" value="#{orbController.selected.y}" title="#{bundle.EditOrbTitle_y}" />
+                    <h:outputLabel value="#{bundle.EditOrbLabel_XSpeed}" for="XSpeed" />
+                    <h:inputText id="XSpeed" value="#{orbController.selected.XSpeed}" title="#{bundle.EditOrbTitle_XSpeed}" />
+                    <h:outputLabel value="#{bundle.EditOrbLabel_YSpeed}" for="YSpeed" />
+                    <h:inputText id="YSpeed" value="#{orbController.selected.YSpeed}" title="#{bundle.EditOrbTitle_YSpeed}" />
+                    <h:outputLabel value="#{bundle.EditOrbLabel_size}" for="size" />
+                    <h:inputText id="size" value="#{orbController.selected.size}" title="#{bundle.EditOrbTitle_size}" />
+                </h:panelGrid>
+                <h:commandLink action="#{orbController.update}" value="#{bundle.EditOrbSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditOrbViewLink}"/>
+                <br />
+                <h:commandLink action="#{orbController.prepareList}" value="#{bundle.EditOrbShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditOrbIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>
